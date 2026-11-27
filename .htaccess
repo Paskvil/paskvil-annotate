@@ -1,0 +1,4 @@
+# no auto-generated directory listings (e.g. /js/)
+Options -Indexes
+
+AddType font/woff2 .woff2

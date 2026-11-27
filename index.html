@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>paskvil annotate</title>
+	<meta name="description" content="simple image and screenshot annotation in your browser - no uploads, no watermarks">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300111c'/%3E%3Cpath d='M8 24L24 8M15 8h9v9' fill='none' stroke='%23d6a84a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+	<link rel="preload" href="design/fonts/martian-mono-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="design/fonts.css">
+	<link rel="stylesheet" href="design/tokens.css">
+	<link rel="stylesheet" href="css/app.css">
+	<script type="module" src="js/main.js"></script>
+</head>
+<body>
+	<section id="welcome" class="welcome">
+		<div id="drop" class="drop">
+			<h1 class="brand brand-big"><a href="https://www.paskvil.com/" target="_blank" rel="noopener">paskvil</a> annotate</h1>
+			<p class="lead">drop an image here, paste one with <kbd>ctrl</kbd>+<kbd>v</kbd>, or</p>
+			<button id="open-btn" class="btn primary" type="button"><span class="ico" data-icon="image"></span>open image</button>
+			<input id="file" type="file" accept="image/*" hidden>
+			<p class="note">everything stays in your browser - nothing is uploaded</p>
+		</div>
+	</section>
+
+	<section id="editor" class="editor" hidden>
+		<header class="topbar">
+			<div class="brand"><a href="https://www.paskvil.com/" target="_blank" rel="noopener">paskvil</a> annotate</div>
+			<div class="actions">
+				<button id="undo" class="icon-btn" type="button" title="undo (ctrl+z)" aria-label="undo" data-icon="undo"></button>
+				<button id="redo" class="icon-btn" type="button" title="redo (ctrl+y)" aria-label="redo" data-icon="redo"></button>
+				<span class="sep"></span>
+				<select id="zoom" class="zoom" title="zoom (+/-, ctrl+wheel)" aria-label="zoom">
+					<option value="current" hidden>100%</option>
+					<option value="0.25">25%</option>
+					<option value="0.5">50%</option>
+					<option value="0.66">66%</option>
+					<option value="1">100%</option>
+					<option value="2">200%</option>
+					<option value="fit-h">fit height</option>
+					<option value="fit-w">fit width</option>
+				</select>
+				<span class="sep"></span>
+				<div class="menu-wrap">
+					<button id="download" class="btn" type="button" title="download (ctrl+s)" aria-haspopup="menu" aria-expanded="false"><span class="ico" data-icon="download"></span><span>download</span></button>
+					<div id="download-menu" class="menu" role="menu" hidden>
+						<button type="button" role="menuitem" data-export="png">png</button>
+						<button type="button" role="menuitem" data-export="jpg">jpg</button>
+						<button type="button" role="menuitem" data-export="clipboard">copy to clipboard</button>
+					</div>
+				</div>
+				<button id="close" class="icon-btn" type="button" title="close image" aria-label="close image" data-icon="close"></button>
+			</div>
+		</header>
+		<nav id="tools" class="tools" aria-label="tools"></nav>
+		<main id="stage" class="stage">
+			<canvas id="canvas"></canvas>
+			<textarea id="text-edit" class="text-edit" spellcheck="false" hidden></textarea>
+		</main>
+		<aside id="panel" class="panel" aria-label="tool settings"></aside>
+	</section>
+
+	<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
